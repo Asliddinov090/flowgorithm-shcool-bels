@@ -4,35 +4,59 @@
         <attribute name="name" value="shcool-bels"/>
         <attribute name="authors" value="free-d4bf3048"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-14 03:51:53 "/>
+        <attribute name="saved" value="2026-12-16 04:03:18 "/>
         <attribute name="created" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjowMjozOCAiOzI1MDE="/>
         <attribute name="edited" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjozNTo0MCAiOzE7MjYwOA=="/>
-        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMTQ7IjAzOjUxOjUzICI7MjszMzgw"/>
+        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMTY7IjA0OjAzOjE4ICI7MzszMzgy"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
-            <output expression="&quot;&#1042;&#1077;&#1076;&#1080;&#1090;&#1077; &#1095;&#1072;&#1089;&quot;" newline="True"/>
-            <declare name="hour" type="Integer" array="False" size=""/>
+            <declare name="hour, minut, length, pause, lesson, t" type="Integer" array="False" size=""/>
+            <declare name="startText, endText" type="String" array="False" size=""/>
             <input variable="hour"/>
-            <output expression="&quot;&#1042;&#1077;&#1076;&#1080;&#1090;&#1077; &#1084;&#1080;&#1085;&#1091;&#1090;&#1099;&quot;" newline="True"/>
-            <declare name="minut" type="Integer" array="False" size=""/>
-            <input variable="minut"/>
-            <output expression="&quot;&#1042;&#1077;&#1076;&#1080;&#1090;&#1077; &#1076;&#1083;&#1080;&#1090;&#1077;&#1083;&#1100;&#1085;&#1086;&#1089;&#1090;&#1100; &#1091;&#1088;&#1086;&#1082;&#1072;&quot;" newline="True"/>
-            <declare name="length" type="Integer" array="False" size=""/>
+            <while expression="hour &lt; 7 or hour &gt; 12">
+                <output expression="&quot;&#1085;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 7 &#1076;&#1086; 12&quot;" newline="True"/>
+                <input variable="hour"/>
+            </while>
+            <input variable="lesson"/>
+            <while expression="lesson &lt; 1 or lesson &gt; 8">
+                <output expression="&quot;&#1053;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 1 &#1076;&#1086; 8&quot;" newline="True"/>
+                <input variable="length"/>
+            </while>
             <input variable="length"/>
-            <output expression="&quot;&#1042;&#1077;&#1076;&#1080;&#1090;&#1077; &#1087;&#1077;&#1088;&#1077;&#1084;&#1072;&#1077;&#1085;&#1099; &#1074; &#1084;&#1080;&#1085;&#1091;&#1090;&#1072;&#1093;&quot;" newline="True"/>
-            <declare name="pause" type="Integer" array="False" size=""/>
+            <while expression="length &lt; 30 or length &gt; 90">
+                <output expression="&quot;&#1053;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 30 &#1076;&#1086; 90&quot;" newline="True"/>
+                <input variable="length"/>
+            </while>
+            <input variable="minut"/>
+            <while expression="minut &lt; 0 or minut &gt; 59">
+                <output expression="&quot;&#1053;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 0 &#1076;&#1086; 59&quot;" newline="True"/>
+                <input variable="minut"/>
+            </while>
             <input variable="pause"/>
-            <output expression="&quot;&#1042;&#1077;&#1076;&#1080;&#1090;&#1077; &#1089;&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; &#1091;&#1088;&#1086;&#1082;&#1086;&#1074;&quot;" newline="True"/>
-            <declare name="lessons" type="Integer" array="False" size=""/>
-            <input variable="lessons"/>
-            <declare name="t" type="Integer" array="False" size=""/>
+            <while expression="length &lt; 5 or length &gt; 30">
+                <output expression="&quot;&#1053;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 5 &#1076;&#1086; 30&quot;" newline="True"/>
+                <input variable="length"/>
+            </while>
             <assign variable="t" expression="hour * 60 + minut"/>
-            <declare name="startText" type="String" array="False" size=""/>
-            <declare name="endText" type="String" array="False" size=""/>
-            <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot; &amp; t % 60"/>
-            <assign variable="endText" expression="((t+length) -(t+length) % 60)/60 &amp; &quot;:&quot; &amp; (t+length) % 60"/>
+            <if expression="t % 60 &lt; 10">
+                <then>
+                    <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot;  &amp; t % 60"/>
+                </then>
+                <else>
+                    <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot; &amp; &quot;0&quot;   &amp; t % 60"/>
+                </else>
+            </if>
+            <assign variable="t" expression="hour * 60 + minut"/>
+            <if expression="t % 60 &lt; 10">
+                <then>
+                    <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot;  &amp; t % 60"/>
+                </then>
+                <else>
+                    <assign variable="endText" expression="((t+length) -(t+length) % 60)/60 &amp; &quot;:&quot; &amp; (t+length) % 60"/>
+                </else>
+            </if>
             <output expression="&quot;&#1059;&#1088;&#1086;&#1082; &quot; &amp; lesson &amp; &quot;:&quot;  &amp; startText &amp; &quot;-&quot; &amp; endText" newline="True"/>
         </body>
     </function>
