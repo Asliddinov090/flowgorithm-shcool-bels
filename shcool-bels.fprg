@@ -4,16 +4,17 @@
         <attribute name="name" value="shcool-bels"/>
         <attribute name="authors" value="free-d4bf3048"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-16 04:03:18 "/>
+        <attribute name="saved" value="2026-12-18 02:23:59 "/>
         <attribute name="created" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjowMjozOCAiOzI1MDE="/>
         <attribute name="edited" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjozNTo0MCAiOzE7MjYwOA=="/>
-        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMTY7IjA0OjAzOjE4ICI7MzszMzgy"/>
+        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMTg7IjAyOjIzOjU5ICI7NDszMzkw"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
             <declare name="hour, minut, length, pause, lesson, t" type="Integer" array="False" size=""/>
             <declare name="startText, endText" type="String" array="False" size=""/>
+            <declare name="k" type="Integer" array="False" size=""/>
             <input variable="hour"/>
             <while expression="hour &lt; 7 or hour &gt; 12">
                 <output expression="&quot;&#1085;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 7 &#1076;&#1086; 12&quot;" newline="True"/>
@@ -40,23 +41,35 @@
                 <input variable="length"/>
             </while>
             <assign variable="t" expression="hour * 60 + minut"/>
-            <if expression="t % 60 &lt; 10">
-                <then>
-                    <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot;  &amp; t % 60"/>
-                </then>
-                <else>
-                    <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot; &amp; &quot;0&quot;   &amp; t % 60"/>
-                </else>
-            </if>
-            <assign variable="t" expression="hour * 60 + minut"/>
-            <if expression="t % 60 &lt; 10">
-                <then>
-                    <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot;  &amp; t % 60"/>
-                </then>
-                <else>
-                    <assign variable="endText" expression="((t+length) -(t+length) % 60)/60 &amp; &quot;:&quot; &amp; (t+length) % 60"/>
-                </else>
-            </if>
+            <while expression="">
+                <if expression="t % 60 &lt; 10">
+                    <then>
+                        <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot;  &amp; t % 60"/>
+                    </then>
+                    <else>
+                        <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot; &amp; &quot;0&quot;   &amp; t % 60"/>
+                    </else>
+                </if>
+                <assign variable="t" expression="hour * 60 + minut"/>
+                <if expression="t % 60 &lt; 10">
+                    <then>
+                        <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot;  &amp; t % 60"/>
+                    </then>
+                    <else>
+                        <assign variable="endText" expression="((t+length) -(t+length) % 60)/60 &amp; &quot;:&quot; &amp; (t+length) % 60"/>
+                    </else>
+                </if>
+                <output expression="" newline="True"/>
+                <if expression="">
+                    <then>
+                        <if expression="">
+                            <then/>
+                            <else/>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </while>
             <output expression="&quot;&#1059;&#1088;&#1086;&#1082; &quot; &amp; lesson &amp; &quot;:&quot;  &amp; startText &amp; &quot;-&quot; &amp; endText" newline="True"/>
         </body>
     </function>
