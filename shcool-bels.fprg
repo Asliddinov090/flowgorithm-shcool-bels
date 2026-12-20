@@ -4,11 +4,11 @@
         <attribute name="name" value="shcool-bels"/>
         <attribute name="authors" value="free-d4bf3048"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-18 04:05:45 "/>
+        <attribute name="saved" value="2026-12-20 12:27:01 "/>
         <attribute name="created" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjowMjozOCAiOzI1MDE="/>
         <attribute name="edited" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjozNTo0MCAiOzE7MjYwOA=="/>
-        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMTg7IjAyOjIzOjU5ICI7NDszMzkw"/>
         <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTA5OzIwMjYtMTItMTg7IjA0OjA1OjQ1ICI7MTszMzkw"/>
+        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMjA7IjEyOjI3OjAxICI7NTszMzc2"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -46,8 +46,8 @@
                 <output expression="&quot;&#1053;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 1 &#1076;&#1086; 8&quot;" newline="True"/>
                 <input variable="lesson"/>
             </while>
+            <assign variable="t" expression="hour * 60 + minut"/>
             <for variable="k" start="1" end="lesson" direction="inc" step="1">
-                <assign variable="t" expression="hour * 60 + minut"/>
                 <if expression="t % 60 &lt; 10">
                     <then>
                         <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:0&quot;   &amp; t % 60"/>
@@ -56,7 +56,6 @@
                         <assign variable="startText" expression="(t - t % 60)/60 &amp; &quot;:&quot;   &amp; t % 60"/>
                     </else>
                 </if>
-                <assign variable="t" expression="hour * 60 + minut"/>
                 <if expression="(t + length) % 60 &lt; 10">
                     <then>
                         <assign variable="endText" expression="((t+length) -(t+length) % 60)/60 &amp; &quot;:0&quot; &amp; (t+length) % 60"/>
@@ -65,6 +64,7 @@
                         <assign variable="endText" expression="((t+length) -(t+length) % 60)/60 &amp; &quot;:&quot; &amp; (t+length) % 60"/>
                     </else>
                 </if>
+                <assign variable="t" expression="t + length"/>
                 <output expression="&quot;&#1059;&#1088;&#1086;&#1082;:&quot; &amp; k &amp; &quot;:&quot;  &amp; startText &amp; &quot;-&quot; &amp; endText" newline="True"/>
                 <if expression="k &lt; lesson">
                     <then>
@@ -77,13 +77,10 @@
                             </else>
                         </if>
                     </then>
-                    <else>
-                        <assign variable="t" expression="t + pause"/>
-                    </else>
+                    <else/>
                 </if>
             </for>
-            <output expression="&quot;&#1059;&#1088;&#1086;&#1082; &quot; &amp; lesson &amp; &quot;:&quot;  &amp; startText &amp; &quot;-&quot; &amp; endText" newline="True"/>
-            <output expression="&quot;&#1055;&#1086;&#1089;&#1083;&#1077;&#1076;&#1085;&#1080;&#1081; &#1091;&#1088;&#1086;&#1082;:&quot; &amp; endText" newline="True"/>
+            <output expression="&quot;&#1055;&#1086;&#1089;&#1083;&#1077;&#1076;&#1085;&#1080;&#1081; &#1079;&#1074;&#1086;&#1085;&#1086;&#1082;:&quot; &amp; endText" newline="True"/>
         </body>
     </function>
 </flowgorithm>
