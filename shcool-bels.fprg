@@ -4,11 +4,11 @@
         <attribute name="name" value="shcool-bels"/>
         <attribute name="authors" value="free-d4bf3048"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-20 12:44:24 "/>
+        <attribute name="saved" value="2026-12-21 01:40:44 "/>
         <attribute name="created" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjowMjozOCAiOzI1MDE="/>
         <attribute name="edited" value="ZnJlZS1kNGJmMzA0ODtQQy0xMjsyMDI2LTEyLTE0OyIwMjozNTo0MCAiOzE7MjYwOA=="/>
         <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTA5OzIwMjYtMTItMTg7IjA0OjA1OjQ1ICI7MTszMzkw"/>
-        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMjA7IjEyOjQ0OjI0ICI7NjszMzgx"/>
+        <attribute name="edited" value="QXNsaWRkaW5vdi1KdXJhYmVrO1BDLTEyOzIwMjYtMTItMjE7IjAxOjQwOjQ0ICI7NzszMzc5"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -38,7 +38,7 @@
             <input variable="pause"/>
             <while expression="pause &lt; 5 or pause &gt; 30">
                 <output expression="&quot;&#1053;&#1077;&#1087;&#1088;&#1072;&#1074;&#1080;&#1083;&#1100;&#1085;&#1086; &#1086;&#1090; 5 &#1076;&#1086; 30&quot;" newline="True"/>
-                <input variable="length"/>
+                <input variable="pause"/>
             </while>
             <output expression="&quot;&#1042;&#1077;&#1076;&#1080;&#1090;&#1077; &#1091;&#1088;&#1086;&#1082;&#1080;&quot;" newline="True"/>
             <input variable="lesson"/>
